@@ -1,0 +1,39 @@
+# Cusdis PostgreSQL connection
+cusdis:
+  host: localhost
+  port: 5432
+  database: cusdis
+  user: postgres
+  password: your_password
+  sslmode: disable
+
+# Remark42 BoltDB settings
+remark42:
+  db_path: /path/to/remark42/data/remark.db  # Path to your Remark42 BoltDB file
+  site_id: remark                             # Your Remark42 site ID
+
+# Migration settings
+migration:
+  # Import only approved comments (true/false)
+  only_approved: true
+
+  # Map Cusdis project IDs to Remark42 site URLs
+  # Format: cusdis_project_id: remark42_base_url
+  url_mapping:
+    "your-cusdis-project-uuid": "https://yourdomain.com"
+
+  # Map old page URLs to new URLs (optional)
+  # This is useful if you've renamed blog posts or changed URL structure
+  # The mapping happens BEFORE the trailing slash is added
+  # Format: old_path: new_path (paths can be relative or absolute URLs)
+  url_remapping:
+    "/posts/a-look-under-the-hood-at-unreal-engine-landscape-grass": "/posts/ue5-landscape-grass"
+    "old-post-slug": "new-post-slug"
+    # You can also remap full URLs
+    # "https://olddomain.com/post": "https://newdomain.com/post"
+
+  # Dry run mode - don't actually write to BoltDB
+  dry_run: false
+
+  # Mark all imported comments with Imported flag
+  mark_as_imported: true
